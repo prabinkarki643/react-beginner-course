@@ -1,6 +1,6 @@
 # React Beginner Course — HTML, CSS, JavaScript & React
 
-A complete **51-class** beginner course taking BCA second-semester students from zero web development knowledge to building and deploying a modern React application.
+A complete **33-class** beginner course taking BCA second-semester students from zero web development knowledge to building and deploying a modern React application.
 
 ## Instructor
 
@@ -18,20 +18,20 @@ Bachelor in Computer Science and Engineering
 
 By the end of this course, every student will be able to:
 
-1. Write semantic HTML5 and modern, responsive CSS3
+1. Write semantic HTML5 and modern, responsive CSS3 (Flexbox + Grid)
 2. Write JavaScript including ES6+ features, the DOM, events, and async code
-3. Use Git and GitHub for version control
-4. Build a modern React application with **Vite + TypeScript**
-5. Style it beautifully with **Tailwind CSS** and **shadcn/ui**
-6. Build complex forms with **React Hook Form + Zod**
-7. Fetch and mutate data with **Axios + React Query (TanStack Query)**
-8. Display data in admin-style tables with **TanStack Table**
-9. Navigate multi-page apps with **React Router v6**
+3. Use Node, npm, Git and GitHub for tooling and version control
+4. Write **TypeScript** and build a modern React app scaffolded with the **shadcn CLI** (Vite + React + TS + Tailwind)
+5. Style it beautifully with **Tailwind CSS** and **shadcn/ui**, including a dark mode
+6. Manage state with **hooks**, **custom hooks** and the **Context API**
+7. Build validated forms with **React Hook Form + Zod**
+8. Navigate multiple pages with **React Router v6**
+9. Fetch and mutate data with **Axios + React Query (TanStack Query)**
 10. Deploy the finished app live on **Firebase Hosting**
 
-## The Capstone Project
+## The Project — a Developer Portfolio + Dashboard
 
-In the final two classes, students build and deploy a **Users & Posts Dashboard** — a small but production-style app that uses every tool taught in the course. It pulls real data from the **JSONPlaceholder** and **DummyJSON** public APIs and is deployed live to **Firebase Hosting**.
+From Class 21 the whole class builds **one project**, section by section, learning each React concept exactly when the portfolio needs it. The result is a polished, **data-driven developer portfolio** (Hero, About, Skills, Projects, Contact) plus a small **dashboard** that fetches live data from the **DummyJSON** public API. All content lives in a `src/data/` folder so students customise the site by editing data, not markup. The finished app is pushed to GitHub and deployed live to **Firebase Hosting**.
 
 ## Course Structure
 
@@ -39,17 +39,11 @@ In the final two classes, students build and deploy a **Users & Posts Dashboard*
 |-------|---------|-------|-------|
 | 0 — Setup | 1 | Prerequisites & environment | Day 1 |
 | 1 — HTML | 2–7 | HTML fundamentals + portfolio page | ~2 |
-| 2 — CSS | 8–15 | CSS fundamentals + Flexbox + Grid + responsive | ~3 |
-| 3 — JavaScript | 16–25 | JS fundamentals + DOM + async | ~3 |
-| 4 — Tooling | 26–27 | Node.js, npm, Git, GitHub | ~1 |
-| 5 — TypeScript | 28 | TypeScript basics for React | <1 |
-| 6 — React | 29–38 | React fundamentals (Vite, hooks, context) | ~3 |
-| 7 — UI | 39–42 | Tailwind + shadcn/ui + theming | ~1.5 |
-| 8 — Forms | 43–44 | React Hook Form + Zod | <1 |
-| 9 — Data | 45–47 | Axios + React Query | ~1 |
-| 10 — Routing & Tables | 48–49 | React Router + TanStack Table | <1 |
-| 11 — Capstone | 50–51 | Users & Posts dashboard + Firebase deploy | <1 |
-| **Total** | **51 classes** | | **~17 weeks** |
+| 2 — CSS | 8–13 | CSS fundamentals + Flexbox + Grid + responsive | ~2 |
+| 3 — JavaScript | 14–18 | JS fundamentals + DOM + async | ~2 |
+| 4 — Tooling & TypeScript | 19–20 | Node, npm, Git, GitHub + TypeScript | ~1 |
+| 5 — React & the Portfolio | 21–33 | React, hooks, forms, routing, data, deploy | ~4.5 |
+| **Total** | **33 classes** | | **~11 weeks** |
 
 **Schedule**: 3 classes per week, 60 minutes per class. Each lesson file is sized for exactly **one** class.
 
@@ -61,13 +55,12 @@ In the final two classes, students build and deploy a **Users & Posts Dashboard*
 | **Styling** | CSS3, Tailwind CSS |
 | **Language** | JavaScript (ES6+) → TypeScript |
 | **Build Tool** | Vite |
-| **Framework** | React 18+ |
+| **Framework** | React 19 (scaffolded via `npx shadcn@latest init -t vite`) |
 | **UI** | shadcn/ui |
 | **Forms** | React Hook Form + Zod |
 | **Data** | Axios + TanStack Query |
-| **Tables** | TanStack Table |
 | **Routing** | React Router v6 |
-| **Toasts** | Sonner (via shadcn) |
+| **Toasts** | Sonner |
 | **Version Control** | Git + GitHub (via `gh` CLI) |
 | **Deployment** | Firebase Hosting |
 | **APIs (teaching)** | JSONPlaceholder, DummyJSON |
@@ -109,11 +102,11 @@ react-beginner-course/
 ├── CLAUDE.md                  # Project instructions for Claude Code
 ├── .gitignore
 ├── assets/                    # Images and diagrams
-└── lessons/                   # 50 class files (Markdown)
+└── lessons/                   # 33 class files (Markdown)
     ├── 01-prerequisites-and-setup.md
     ├── 02-html-introduction.md
-    ├── ... (47 more) ...
-    └── 50-capstone-part-2-and-deployment.md
+    ├── ... (30 more) ...
+    └── 33-deploy-github-firebase.md
 ```
 
 ## How To Use This Course

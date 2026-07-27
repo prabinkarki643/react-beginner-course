@@ -6,7 +6,7 @@ This is a **teaching/educational project** designed to take complete beginners (
 This course is **front-end focused only** — there is no backend module. Wherever HTTP/API integration is taught, students use public placeholder APIs such as **JSONPlaceholder** (`https://jsonplaceholder.typicode.com`) and **DummyJSON** (`https://dummyjson.com`) so the focus stays on the React side.
 
 ## Project Purpose
-Teach BCA second-semester students to build modern, production-style React applications, progressing from HTML/CSS/JS fundamentals to a complete React app using Vite, TypeScript, Tailwind CSS, shadcn/ui, React Hook Form, Zod, React Query, React Router, and TanStack Table. Students finish the course by building and deploying a **Users & Posts Dashboard** capstone project.
+Teach BCA second-semester students to build modern, production-style React applications, progressing from HTML/CSS/JS fundamentals to a complete React app using Vite, TypeScript, Tailwind CSS, shadcn/ui, React Hook Form, Zod, React Query and React Router. From Class 21 the whole class builds **one project** — a data-driven **developer portfolio + dashboard** — learning each React concept inline as the portfolio needs it, then deploying it to Firebase Hosting. The course is **33 classes** long (reduced and restructured from an earlier 51-class version on the `lessons` branch).
 
 ## Tech Stack
 - **Markup**: HTML5
@@ -14,15 +14,14 @@ Teach BCA second-semester students to build modern, production-style React appli
 - **Language (foundation)**: JavaScript (ES6+)
 - **Language (React phase)**: TypeScript
 - **Build Tool**: Vite
-- **Framework**: React 18+
-- **UI Components**: shadcn/ui (installed via the `npx shadcn@latest init --template vite` flow)
-- **Forms**: React Hook Form
+- **Framework**: React 19 (whole toolchain scaffolded in one step via `npx shadcn@latest init -t vite`)
+- **UI Components**: shadcn/ui (Base UI registry — provides a `field` component, **not** the old `form` primitive)
+- **Forms**: React Hook Form (wired to shadcn `<Field>` via `<Controller>`)
 - **Validation**: Zod
 - **HTTP Client**: Axios
 - **Server State**: TanStack Query (React Query)
-- **Tables**: TanStack Table (`@tanstack/react-table`)
 - **Routing**: React Router v6
-- **Toasts**: Sonner (via shadcn)
+- **Toasts**: Sonner (the `sonner` npm package)
 - **Package Manager**: npm
 - **Version Control**: Git + GitHub
 - **Deployment**: Firebase Hosting
@@ -36,7 +35,7 @@ react-beginner-course/
 ├── SUMMARY.md             # Detailed curriculum & per-class checklist
 ├── .gitignore
 ├── assets/                # Course images, diagrams, screenshots
-└── lessons/               # 51 individual class files
+└── lessons/               # 33 individual class files
     ├── 01-prerequisites-and-setup.md
     ├── 02-html-introduction.md
     ├── 03-html-text-links-images.md
@@ -47,53 +46,35 @@ react-beginner-course/
     ├── 08-css-introduction-and-selectors.md
     ├── 09-css-box-model-colours-backgrounds.md
     ├── 10-css-typography-and-units.md
-    ├── 11-css-layout-display-position.md
-    ├── 12-css-flexbox.md
-    ├── 13-css-grid.md
-    ├── 14-css-responsive-and-media-queries.md
-    ├── 15-css-practice-style-portfolio.md
-    ├── 16-js-introduction-variables-types.md
-    ├── 17-js-operators-and-conditionals.md
-    ├── 18-js-loops.md
-    ├── 19-js-functions.md
-    ├── 20-js-arrays-and-methods.md
-    ├── 21-js-objects-and-destructuring.md
-    ├── 22-js-dom-manipulation.md
-    ├── 23-js-events.md
-    ├── 24-js-es6-modules-and-features.md
-    ├── 25-js-async-promises-fetch.md
-    ├── 26-nodejs-npm-and-tooling.md
-    ├── 27-git-and-github-basics.md
-    ├── 28-typescript-basics.md
-    ├── 29-react-introduction-and-vite.md
-    ├── 30-jsx-and-first-component.md
-    ├── 31-react-components-and-props.md
-    ├── 32-react-lists-keys-conditional.md
-    ├── 33-react-usestate-and-events.md
-    ├── 34-react-controlled-forms.md
-    ├── 35-react-useeffect.md
-    ├── 36-react-lifting-state.md
-    ├── 37-react-custom-hooks.md
-    ├── 38-react-context-api.md
-    ├── 39-tailwind-css-in-react.md
-    ├── 40-shadcn-ui-setup-and-basics.md
-    ├── 41-shadcn-forms-dialogs-toasts.md
-    ├── 42-theming-dark-mode-customisation.md
-    ├── 43-react-hook-form-basics.md
-    ├── 44-zod-validation-with-rhf.md
-    ├── 45-axios-and-react-query-intro.md
-    ├── 46-mutations-and-cache-invalidation.md
-    ├── 47-loading-error-empty-states.md
-    ├── 48-react-router-v6.md
-    ├── 49-tanstack-table-pagination-search-filters.md
-    ├── 50-capstone-users-posts-dashboard-part-1.md
-    └── 51-capstone-part-2-and-deployment.md
+    ├── 11-css-layout-and-flexbox.md
+    ├── 12-css-grid-and-responsive.md
+    ├── 13-css-practice-style-portfolio.md
+    ├── 14-js-basics-variables-operators-conditionals.md
+    ├── 15-js-loops-and-functions.md
+    ├── 16-js-arrays-and-objects.md
+    ├── 17-js-dom-and-events.md
+    ├── 18-js-modern-modules-async-fetch.md
+    ├── 19-tooling-node-npm-git-github.md
+    ├── 20-typescript-basics.md
+    ├── 21-react-and-shadcn-setup.md
+    ├── 22-jsx-and-first-components.md
+    ├── 23-props-composition-data-folder.md
+    ├── 24-lists-keys-conditional.md
+    ├── 25-tailwind-and-shadcn-components.md
+    ├── 26-usestate-events-lifting-state.md
+    ├── 27-custom-hooks-context-dark-mode.md
+    ├── 28-controlled-forms.md
+    ├── 29-react-hook-form-and-zod.md
+    ├── 30-react-router-v6.md
+    ├── 31-useeffect-axios-react-query.md
+    ├── 32-mutations-loading-error-empty.md
+    └── 33-deploy-github-firebase.md
 ```
 
 ## Schedule
-- **Total classes**: 51
+- **Total classes**: 33
 - **Frequency**: 3 classes per week
-- **Total duration**: ~17 weeks (one semester)
+- **Total duration**: ~11 weeks
 - **Class length**: 60 minutes (each lesson file is sized for exactly one class)
 
 ## Teaching Guidelines
@@ -116,7 +97,7 @@ react-beginner-course/
 9. Make **no assumptions** about prior knowledge — explain everything when it first appears.
 10. Build incrementally — each class adds to previous knowledge.
 11. Prefer TypeScript for all React lessons. Use `.tsx` (not `.jsx`).
-12. Use the **shadcn preset** flow for React projects: `npx shadcn@latest init --template vite` (or the documented current flow).
+12. Scaffold React projects in one step with the **shadcn CLI**: `npx shadcn@latest init -t vite` (a.k.a. `--template vite`) — this sets up Vite + React + TS + Tailwind + shadcn together. For forms, the current shadcn (Base UI registry) ships a **`field`** component wired via RHF's `<Controller>` — there is **no** `@/components/ui/form` primitive; never teach it.
 13. For API examples, always use **JSONPlaceholder** or **DummyJSON** — never invent fake URLs.
 14. No backend code. If a topic naturally requires a server (auth, file uploads, etc.), explain it conceptually and use the placeholder APIs instead.
 
