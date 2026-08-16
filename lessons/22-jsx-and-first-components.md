@@ -47,7 +47,7 @@ src/
     ├── ui/
     │   ├── button.tsx
     │   └── dropdown-menu.tsx  ← NEW (added for the theme menu)
-    ├── theme-provider.tsx     ← shadcn's theming recipe (see 22.9)
+    ├── theme-provider.tsx     ← already in your project (from the scaffold)
     ├── mode-toggle.tsx        ← NEW (the light/dark/system switch)
     ├── shared/
     │   └── brand-icons.tsx    ← NEW (hand-drawn GitHub + LinkedIn logos)
@@ -460,90 +460,15 @@ Two neat details:
 
 ## 22.9 Step 5 — Add a Dark / Light Theme (shadcn's way)
 
-Here is one of the nicest things about shadcn/ui: **theming is built in**. Every shadcn colour (`bg-background`, `text-foreground`, `bg-primary`…) already has a light value and a dark value defined in `src/index.css`. To switch between them, we just need to add or remove the class `dark` on the `<html>` element. shadcn even gives us the code to do it — we simply paste in two small files.
+Here is one of the nicest things about shadcn/ui: **theming is built in**. Every shadcn colour (`bg-background`, `text-foreground`, `bg-primary`…) already has a light value and a dark value defined in `src/index.css`. Switching between them is just a matter of adding or removing the class `dark` on the `<html>` element — and shadcn has already wired that machinery up for you.
 
-> Don't worry about *how* these two files work internally yet (they use `createContext`, `useEffect`, and so on). Today you just **paste and use** them. The optional **Class 32** opens them up and explains every line.
+In fact, when you scaffolded the project in Class 21, the shadcn CLI **already created `src/components/theme-provider.tsx`** and **already wrapped your app with it** inside `src/main.tsx`. So the theming engine is running right now — we just need a **button** to control it.
 
-### 1. The theme provider
+> **Peek if you like:** open `src/components/theme-provider.tsx`. It uses `createContext`, `useState`, `useEffect` and `localStorage` to remember your choice and toggle the `dark` class on `<html>`. Don't worry about the details today — the optional **Class 32** opens it up line by line.
+>
+> **Quick check:** open `src/main.tsx` and confirm `<App />` sits inside `<ThemeProvider>`. The scaffold does this for you; if for any reason it is missing, wrap it yourself: `<ThemeProvider><App /></ThemeProvider>`.
 
-Create **`src/components/theme-provider.tsx`** and paste shadcn's official recipe exactly:
-
-```tsx
-// src/components/theme-provider.tsx
-import { createContext, useContext, useEffect, useState } from "react"
-
-type Theme = "dark" | "light" | "system"
-
-type ThemeProviderProps = {
-  children: React.ReactNode
-  defaultTheme?: Theme
-  storageKey?: string
-}
-
-type ThemeProviderState = {
-  theme: Theme
-  setTheme: (theme: Theme) => void
-}
-
-const initialState: ThemeProviderState = {
-  theme: "system",
-  setTheme: () => null,
-}
-
-const ThemeProviderContext = createContext<ThemeProviderState>(initialState)
-
-export function ThemeProvider({
-  children,
-  defaultTheme = "system",
-  storageKey = "vite-ui-theme",
-  ...props
-}: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(
-    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme,
-  )
-
-  useEffect(() => {
-    const root = window.document.documentElement
-    root.classList.remove("light", "dark")
-
-    if (theme === "system") {
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
-        .matches
-        ? "dark"
-        : "light"
-      root.classList.add(systemTheme)
-      return
-    }
-
-    root.classList.add(theme)
-  }, [theme])
-
-  const value = {
-    theme,
-    setTheme: (theme: Theme) => {
-      localStorage.setItem(storageKey, theme)
-      setTheme(theme)
-    },
-  }
-
-  return (
-    <ThemeProviderContext.Provider {...props} value={value}>
-      {children}
-    </ThemeProviderContext.Provider>
-  )
-}
-
-export function useTheme() {
-  const context = useContext(ThemeProviderContext)
-  if (context === undefined)
-    throw new Error("useTheme must be used within a ThemeProvider")
-  return context
-}
-```
-
-In plain words: it remembers the chosen theme (even after a refresh, using `localStorage`) and adds the right class to `<html>`. `"system"` follows the visitor's operating-system setting.
-
-### 2. The toggle button
+### 1. Add the toggle button
 
 The toggle is a little dropdown menu (Light / Dark / System), so first add shadcn's `dropdown-menu` component:
 
@@ -587,28 +512,7 @@ export function ModeToggle() {
 
 The sun icon shows in light mode and the moon in dark mode — the Tailwind `dark:` classes swap them automatically. The `render={<Button … />}` prop tells the dropdown trigger "use my shadcn `Button` as the clickable element" — that is how shadcn's Base UI components let you swap in your own element.
 
-### 3. Wrap the app so the theme reaches every component
-
-Open **`src/main.tsx`** and wrap `<App />` in the `ThemeProvider`:
-
-```tsx
-// src/main.tsx
-import { StrictMode } from "react"
-import { createRoot } from "react-dom/client"
-import "./index.css"
-import App from "./App"
-import { ThemeProvider } from "@/components/theme-provider"
-
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
-      <App />
-    </ThemeProvider>
-  </StrictMode>,
-)
-```
-
-### 4. Drop the toggle into the Navbar
+### 2. Drop the toggle into the Navbar
 
 Finally, show the toggle in the bar. In **`Navbar.tsx`**, add the import at the top:
 
@@ -633,9 +537,9 @@ import { ModeToggle } from "@/components/mode-toggle"
 </div>
 ```
 
-Save everything. A **theme button** now sits in your navbar — click it and choose **Dark**. The whole page flips to dark colours instantly, because every shadcn colour already knew its dark value. Reload the page: your choice sticks. **That is shadcn theming — a few pasted lines and you have professional dark mode.**
+Save everything. A **theme button** now sits in your navbar — click it and choose **Dark**. The whole page flips to dark colours instantly, because every shadcn colour already knew its dark value. Reload the page: your choice sticks. **That is shadcn theming — the scaffold gave you the engine, and you just added the switch.**
 
-> **Short on time?** The theme is a self-contained 5-minute paste. If a class runs long, set it as homework and move on — nothing later depends on it.
+> **Short on time?** The toggle is a self-contained 5-minute job. If a class runs long, set it as homework and move on — nothing later depends on it.
 
 ---
 
