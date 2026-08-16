@@ -47,8 +47,10 @@ src/
     ├── ui/
     │   ├── button.tsx
     │   └── dropdown-menu.tsx  ← NEW (added for the theme menu)
-    ├── theme-provider.tsx     ← NEW (shadcn's theming recipe)
+    ├── theme-provider.tsx     ← shadcn's theming recipe (see 22.9)
     ├── mode-toggle.tsx        ← NEW (the light/dark/system switch)
+    ├── shared/
+    │   └── brand-icons.tsx    ← NEW (hand-drawn GitHub + LinkedIn logos)
     └── layout/
         ├── Navbar.tsx   ← NEW
         └── Footer.tsx   ← NEW
@@ -247,6 +249,11 @@ Create **`src/types/index.ts`**:
 
 ```ts
 import type { LucideIcon } from "lucide-react"
+import type { ComponentType, SVGProps } from "react"
+
+// Any icon-shaped component. Both a LucideIcon and our own hand-drawn brand
+// SVGs (GitHub, LinkedIn — see the next step) satisfy this shape.
+export type IconComponent = ComponentType<SVGProps<SVGSVGElement>>
 
 export interface NavItem {
   label: string
@@ -256,7 +263,7 @@ export interface NavItem {
 export interface SocialLink {
   label: string
   href: string
-  icon: LucideIcon
+  icon: IconComponent
 }
 
 export interface SiteConfig {
@@ -270,7 +277,7 @@ export interface SiteConfig {
 }
 ```
 
-`LucideIcon` is the type of an icon from the `lucide-react` package (installed with the shadcn template). We will grow this file in later classes; for today, three interfaces are enough.
+`LucideIcon` is the type of an icon from the `lucide-react` package (installed with the shadcn template). `IconComponent` is a slightly wider type — "any component that draws an SVG icon" — because in a moment we will add our own GitHub and LinkedIn logo components, and both those and Lucide icons need to fit in `SocialLink.icon`. We will grow this file in later classes; for today, this is enough.
 
 ---
 
@@ -278,10 +285,37 @@ export interface SiteConfig {
 
 We keep the *content* of the site (your name, links, menu) separate from the components that display it. This is a habit good developers form early: **data in one place, presentation in another**. Change your name once in the data file and it updates everywhere.
 
-Create **`src/data/site.ts`**:
+### A tiny helper — brand icons
+
+Lucide gives us hundreds of icons, but the version that ships with this shadcn setup **does not include company logos** like GitHub and LinkedIn. So we draw those two ourselves as tiny SVG components. Do not worry about the long `d="…"` path strings — they are just the shape of each logo; you never type those by hand (copy them from here).
+
+Create **`src/components/shared/brand-icons.tsx`**:
+
+```tsx
+import type { SVGProps } from "react"
+
+export function GithubIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.56v-1.96c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.25 5.68.42.36.79 1.07.79 2.16v3.2c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z" />
+    </svg>
+  )
+}
+
+export function LinkedinIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.8 0 0 .78 0 1.75v20.5C0 23.22.8 24 1.77 24h20.46c.97 0 1.77-.78 1.77-1.75V1.75C24 .78 23.2 0 22.23 0Z" />
+    </svg>
+  )
+}
+```
+
+Now create **`src/data/site.ts`**:
 
 ```ts
-import { Github, Linkedin, Mail } from "lucide-react"
+import { Mail } from "lucide-react"
+import { GithubIcon, LinkedinIcon } from "@/components/shared/brand-icons"
 import type { SiteConfig } from "@/types"
 
 export const siteConfig: SiteConfig = {
@@ -292,12 +326,14 @@ export const siteConfig: SiteConfig = {
   location: "Kathmandu, Nepal",
   resumeUrl: "https://drive.google.com/file/d/PUT-YOUR-FILE-ID/view",
   socials: [
-    { label: "GitHub", href: "https://github.com/your-username", icon: Github },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/your-username", icon: Linkedin },
+    { label: "GitHub", href: "https://github.com/your-username", icon: GithubIcon },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/your-username", icon: LinkedinIcon },
     { label: "Email", href: "mailto:your.name@example.com", icon: Mail },
   ],
 }
 ```
+
+`Mail` still comes from `lucide-react` (it is not a brand logo, so it is included). `GithubIcon` and `LinkedinIcon` are the two components we just drew. All three fit `SocialLink.icon` because its type is `IconComponent`.
 
 Notice how TypeScript enforces the shape: because we wrote `: SiteConfig`, if you forgot `email` you would get a red underline. Replace `"Your Name"` and the links with your real details.
 
@@ -534,12 +570,10 @@ export function ModeToggle() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="icon">
-          <Sun className="size-5 scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-          <Moon className="absolute size-5 scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-          <span className="sr-only">Toggle theme</span>
-        </Button>
+      <DropdownMenuTrigger render={<Button variant="outline" size="icon" />}>
+        <Sun className="size-5 scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
+        <Moon className="absolute size-5 scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
+        <span className="sr-only">Toggle theme</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={() => setTheme("light")}>Light</DropdownMenuItem>
@@ -551,7 +585,7 @@ export function ModeToggle() {
 }
 ```
 
-The sun icon shows in light mode and the moon in dark mode — the Tailwind `dark:` classes swap them automatically.
+The sun icon shows in light mode and the moon in dark mode — the Tailwind `dark:` classes swap them automatically. The `render={<Button … />}` prop tells the dropdown trigger "use my shadcn `Button` as the clickable element" — that is how shadcn's Base UI components let you swap in your own element.
 
 ### 3. Wrap the app so the theme reaches every component
 
