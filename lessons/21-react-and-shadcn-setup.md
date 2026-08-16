@@ -234,6 +234,25 @@ npx shadcn@latest add button
 
 This creates a new file: **`src/components/ui/button.tsx`**. Open it if you are curious — it is a normal `.tsx` component. You now own a professional, accessible button.
 
+### Adding any component you need
+
+`button` was just an example. You add **any** shadcn component the same way — swap `button` for the name you want. Over the next classes we will add several:
+
+```bash
+npx shadcn@latest add card
+npx shadcn@latest add badge input textarea label   # add several at once
+npx shadcn@latest add dialog dropdown-menu skeleton
+```
+
+Each one lands in `src/components/ui/`, ready to import with `@/components/ui/<name>`. You do not need to memorise them — when a class needs a component, it tells you exactly which one to add.
+
+> **Bookmark the official docs** — they are clear, searchable and always up to date:
+> - **Installation (Vite):** [ui.shadcn.com/docs/installation/vite](https://ui.shadcn.com/docs/installation/vite) — the same one-step setup you just did.
+> - **All components:** [ui.shadcn.com/docs/components](https://ui.shadcn.com/docs/components) — browse the full list, each with a live demo and its exact `add` command.
+> - **Example — the Button:** [ui.shadcn.com/docs/components/base/button](https://ui.shadcn.com/docs/components/base/button) — shows every variant (`default`, `outline`, `ghost`…), sizes, and code you can copy.
+>
+> Whenever you meet a new component in this course, look it up there to see what else it can do.
+
 Restart the dev server if you stopped it:
 
 ```bash
@@ -334,6 +353,7 @@ Small, but it runs, it is styled, and it is real. Every future class adds to thi
 - **Vite** is the fast build tool and dev server; **HMR** updates the browser the instant you save, without losing your place.
 - `npx shadcn@latest init -t vite` scaffolds the whole modern stack in one step: **React 19 + Vite + TypeScript + Tailwind v4 + shadcn**. We write **`.tsx`** files. CLI prompts may vary slightly by version.
 - The `@/` alias means **the `src/` folder** — use it for every import.
-- Add shadcn components one at a time with `npx shadcn@latest add <name>`; they are copied into `src/components/ui/` for you to own.
+- Add **any** shadcn component with `npx shadcn@latest add <name>` (e.g. `add button`, `add card badge`); they are copied into `src/components/ui/` for you to own.
+- Bookmark the docs: [installation (Vite)](https://ui.shadcn.com/docs/installation/vite), [all components](https://ui.shadcn.com/docs/components) and per-component pages like the [Button](https://ui.shadcn.com/docs/components/base/button) — each has a live demo and its `add` command.
 - Content will live in **`src/data/`** and components will read from it — we build that from next class.
 - Next class: **JSX & Your First Components** — the rules of JSX, and writing your own `Navbar` and `Footer` components fed from a data file.
