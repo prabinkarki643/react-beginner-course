@@ -1,6 +1,6 @@
 # React Beginner Course — HTML, CSS, JavaScript & React
 
-A complete **33-class** beginner course taking BCA second-semester students from zero web development knowledge to building and deploying a modern React application.
+A complete **32-class** beginner course (31 core classes + 1 optional bonus) taking BCA second-semester students from zero web development knowledge to building and deploying a modern React application.
 
 ## Instructor
 
@@ -42,8 +42,8 @@ From Class 21 the whole class builds **one project**, section by section, learni
 | 2 — CSS | 8–13 | CSS fundamentals + Flexbox + Grid + responsive | ~2 |
 | 3 — JavaScript | 14–18 | JS fundamentals + DOM + async | ~2 |
 | 4 — Tooling & TypeScript | 19–20 | Node, npm, Git, GitHub + TypeScript | ~1 |
-| 5 — React & the Portfolio | 21–33 | React, hooks, forms, routing, data, deploy | ~4.5 |
-| **Total** | **33 classes** | | **~11 weeks** |
+| 5 — React & the Portfolio | 21–32 | React, theming, forms, routing, data, deploy (+ optional bonus) | ~4 |
+| **Total** | **32 classes** | | **~11 weeks** |
 
 **Schedule**: 3 classes per week, 60 minutes per class. Each lesson file is sized for exactly **one** class.
 
@@ -102,11 +102,12 @@ react-beginner-course/
 ├── CLAUDE.md                  # Project instructions for Claude Code
 ├── .gitignore
 ├── assets/                    # Images and diagrams
-└── lessons/                   # 33 class files (Markdown)
+└── lessons/                   # 32 class files (Markdown)
     ├── 01-prerequisites-and-setup.md
     ├── 02-html-introduction.md
-    ├── ... (30 more) ...
-    └── 33-deploy-github-firebase.md
+    ├── ... (29 more) ...
+    ├── 31-deploy-github-firebase.md
+    └── 32-bonus-hooks-context-providers.md
 ```
 
 ## How To Use This Course

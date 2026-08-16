@@ -1,6 +1,6 @@
 # React Beginner Course — Detailed Curriculum & Per-Class Checklist
 
-A practical, per-class checklist for the **33-class React Beginner Course**. Each entry maps to exactly one lesson file in `lessons/` and exactly **one 60-minute class**.
+A practical, per-class checklist for the **32-class React Beginner Course** (31 core classes + 1 optional bonus). Each entry maps to exactly one lesson file in `lessons/` and exactly **one 60-minute class**.
 
 **Schedule**: 3 classes per week → ~11 weeks.
 
@@ -15,7 +15,7 @@ From Class 21 the whole class builds **one project**: a data-driven **developer 
 ### Class 1 · Prerequisites & Environment Setup → `01-prerequisites-and-setup.md`
 - [ ] Install Node.js LTS, VS Code, Git (+ Git Bash on Windows)
 - [ ] Configure Git; install the GitHub CLI (`gh`) and run `gh auth login`
-- [ ] Create GitHub + Firebase/Google accounts (Firebase used in Class 33)
+- [ ] Create GitHub + Firebase/Google accounts (Firebase used in Class 31)
 - [ ] Install the recommended VS Code extensions; DevTools tour
 - **Exercise**: Build a "Hello, world" HTML file and open it with Live Server
 
@@ -99,7 +99,7 @@ From Class 21 the whole class builds **one project**: a data-driven **developer 
 
 ---
 
-## Phase 5 — React & the Portfolio (13 classes)
+## Phase 5 — React & the Portfolio (12 classes: 11 core + 1 optional bonus)
 
 > From here we build **one project** (`my-portfolio`) and deploy it. Each class adds a real piece.
 
@@ -109,10 +109,11 @@ From Class 21 the whole class builds **one project**: a data-driven **developer 
 - [ ] Project tour; the `@/` alias; add the first component (`button`); the `src/data/` idea
 - **Exercise**: Scaffold `my-portfolio`, run it, render a violet greeting + `<Button>`
 
-### Class 22 · JSX & Your First Components → `22-jsx-and-first-components.md`
+### Class 22 · JSX, Components & Dark/Light Theming → `22-jsx-and-first-components.md`
 - [ ] JSX rules: `{expr}`, `className`, self-closing, fragments, capitalised components
 - [ ] Build `types`, `data/site.ts`, `data/navigation.ts`, `Navbar`, `Footer`, the App shell
-- **Exercise**: Add a new nav item; build a small component of your own
+- [ ] Add dark/light mode with shadcn's theming recipe (`ThemeProvider` + `ModeToggle`)
+- **Exercise**: Add a new nav item; try the theme toggle; build a small component
 
 ### Class 23 · Props, Composition & the Data Folder → `23-props-composition-data-folder.md`
 - [ ] Typed props, default values, the `children` prop, composition, a `SectionHeading`
@@ -134,41 +135,38 @@ From Class 21 the whole class builds **one project**: a data-driven **developer 
 - [ ] Add a mobile menu to the Navbar; a tag filter to Projects
 - **Exercise**: Add a "clear filter" button; a counter component
 
-### Class 27 · Custom Hooks, Context & Dark Mode → `27-custom-hooks-context-dark-mode.md`
-- [ ] Custom hooks (`useLocalStorage`); Context API; a typed `ThemeProvider` + `useTheme`
-- [ ] Dark mode via the `.dark` class; a `ThemeToggle`; violet dark tokens
-- **Exercise**: Persist another preference with `useLocalStorage`
-
-### Class 28 · Controlled Forms in React → `28-controlled-forms.md`
-- [ ] Controlled inputs, single source of truth, inline validation, `preventDefault`
-- [ ] Build the Contact form v1 (`useState`); submit opens a Gmail/mailto URL (`lib/mailto.ts`)
-- **Exercise**: Add a field with its own validation
-
-### Class 29 · React Hook Form + Zod → `29-react-hook-form-and-zod.md`
+### Class 27 · Forms with shadcn Field, React Hook Form & Zod → `27-forms-field-rhf-zod.md`
+- [ ] A quick look at controlled inputs, then the go-to stack for **every** form
 - [ ] `useForm`, `handleSubmit`, `formState`; Zod schema + `z.infer` + `zodResolver`
-- [ ] shadcn `field` primitive + `<Controller>` (not `<Form>`); Sonner toasts
+- [ ] shadcn `field` primitive + `<Controller>` (never `<Form>`); Sonner toasts; build the Contact form
 - **Exercise**: Add and validate a new field with Zod
 
-### Class 30 · React Router v6 → `30-react-router-v6.md`
+### Class 28 · React Router v6 → `28-react-router-v6.md`
 - [ ] `BrowserRouter`, `Routes`, `Route`, `Link`/`NavLink`, `useParams`, layout, 404
 - [ ] Split into `PortfolioPage` (`/`), `DashboardPage` (`/dashboard`), `NotFound` (`*`)
 - **Exercise**: Add another route and link to it
 
-### Class 31 · useEffect, Axios & React Query → `31-useeffect-axios-react-query.md`
+### Class 29 · useEffect, Axios & React Query → `29-useeffect-axios-react-query.md`
 - [ ] `useEffect` + cleanup, then *why* React Query; Axios instance; `useQuery`
 - [ ] The `/dashboard` fetches products from DummyJSON into cards
 - **Exercise**: Fetch a different DummyJSON resource
 
-### Class 32 · Mutations & Loading/Error/Empty States → `32-mutations-loading-error-empty.md`
+### Class 30 · Mutations & Loading/Error/Empty States → `30-mutations-loading-error-empty.md`
 - [ ] `useMutation` + `invalidateQueries`; the five UI states; skeletons, retry, empty, toasts
 - [ ] Add + delete products (mocked by DummyJSON); polish the dashboard
 - **Exercise**: Add a "refresh" button; polish the empty state
 
-### Class 33 · Deploy — Build, GitHub & Firebase Hosting → `33-deploy-github-firebase.md`
+### Class 31 · Deploy — Build, GitHub & Firebase Hosting → `31-deploy-github-firebase.md`
 - [ ] `npm run build` + preview; push with `gh repo create`
 - [ ] `firebase init hosting` (public `dist`, SPA = Yes) → `firebase deploy` → live `.web.app`
 - [ ] Environment-variable note; what's next in your journey
 - **Exercise**: Submit the live `.web.app` URL and the GitHub repo
+
+### Class 32 · Bonus (optional) · Under the Hood — Custom Hooks, Context & Providers → `32-bonus-hooks-context-providers.md`
+- [ ] Custom hooks (`useLocalStorage`, `useToggle`) and the rules of hooks
+- [ ] The prop-drilling problem; `createContext` / `useContext`; the provider pattern
+- [ ] Read shadcn's `ThemeProvider` line by line — how the Class 22 theme recipe actually works
+- **Exercise**: Build a `useCounter` hook; add a second context (optional / self-study)
 
 ---
 
@@ -183,13 +181,15 @@ From Class 21 the whole class builds **one project**: a data-driven **developer 
 | 19 | Node.js + npm + Git + GitHub |
 | 20 | TypeScript |
 | 21 | React 19 + Vite + TS + Tailwind + shadcn (via `shadcn init -t vite`) |
-| 22–24 | React: JSX, components, props, lists |
+| 22 | React: JSX, components + shadcn dark/light theming |
+| 23–24 | React: props, data folder, lists & keys |
 | 25 | Tailwind CSS + shadcn/ui |
-| 26–27 | Hooks, state, context, dark mode |
-| 28–29 | React Hook Form + Zod |
-| 30 | React Router v6 |
-| 31–32 | Axios + TanStack Query + Sonner + DummyJSON |
-| 33 | Firebase Hosting deployment |
+| 26 | useState, events & lifting state |
+| 27 | React Hook Form + Zod + shadcn Field |
+| 28 | React Router v6 |
+| 29–30 | Axios + TanStack Query + Sonner + DummyJSON |
+| 31 | Firebase Hosting deployment |
+| 32 | Bonus (optional): custom hooks, Context, providers |
 
 ---
 
@@ -202,5 +202,5 @@ From Class 21 the whole class builds **one project**: a data-driven **developer 
 | 2 — CSS | 6 | 2 |
 | 3 — JavaScript | 5 | ~2 |
 | 4 — Tooling & TypeScript | 2 | < 1 |
-| 5 — React & the Portfolio | 13 | ~4.5 |
-| **Total** | **33 classes** | **~11 weeks** |
+| 5 — React & the Portfolio | 12 (11 + 1 bonus) | ~4 |
+| **Total** | **32 classes** | **~11 weeks** |

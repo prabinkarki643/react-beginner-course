@@ -6,7 +6,7 @@ This is a **teaching/educational project** designed to take complete beginners (
 This course is **front-end focused only** — there is no backend module. Wherever HTTP/API integration is taught, students use public placeholder APIs such as **JSONPlaceholder** (`https://jsonplaceholder.typicode.com`) and **DummyJSON** (`https://dummyjson.com`) so the focus stays on the React side.
 
 ## Project Purpose
-Teach BCA second-semester students to build modern, production-style React applications, progressing from HTML/CSS/JS fundamentals to a complete React app using Vite, TypeScript, Tailwind CSS, shadcn/ui, React Hook Form, Zod, React Query and React Router. From Class 21 the whole class builds **one project** — a data-driven **developer portfolio + dashboard** — learning each React concept inline as the portfolio needs it, then deploying it to Firebase Hosting. The course is **33 classes** long (reduced and restructured from an earlier 51-class version on the `lessons` branch).
+Teach BCA second-semester students to build modern, production-style React applications, progressing from HTML/CSS/JS fundamentals to a complete React app using Vite, TypeScript, Tailwind CSS, shadcn/ui, React Hook Form, Zod, React Query and React Router. From Class 21 the whole class builds **one project** — a data-driven **developer portfolio + dashboard** — learning each React concept inline as the portfolio needs it, then deploying it to Firebase Hosting. Dark/light theming is added early (Class 22) via shadcn's built-in recipe. The course is **32 classes** long (31 core classes + 1 optional bonus on hooks/context; reduced and restructured from an earlier 51-class version, whose detailed form lives on the `detail-lessons` branch).
 
 ## Tech Stack
 - **Markup**: HTML5
@@ -62,17 +62,16 @@ react-beginner-course/
     ├── 24-lists-keys-conditional.md
     ├── 25-tailwind-and-shadcn-components.md
     ├── 26-usestate-events-lifting-state.md
-    ├── 27-custom-hooks-context-dark-mode.md
-    ├── 28-controlled-forms.md
-    ├── 29-react-hook-form-and-zod.md
-    ├── 30-react-router-v6.md
-    ├── 31-useeffect-axios-react-query.md
-    ├── 32-mutations-loading-error-empty.md
-    └── 33-deploy-github-firebase.md
+    ├── 27-forms-field-rhf-zod.md
+    ├── 28-react-router-v6.md
+    ├── 29-useeffect-axios-react-query.md
+    ├── 30-mutations-loading-error-empty.md
+    ├── 31-deploy-github-firebase.md
+    └── 32-bonus-hooks-context-providers.md   # optional
 ```
 
 ## Schedule
-- **Total classes**: 33
+- **Total classes**: 32 (31 core + 1 optional bonus)
 - **Frequency**: 3 classes per week
 - **Total duration**: ~11 weeks
 - **Class length**: 60 minutes (each lesson file is sized for exactly one class)

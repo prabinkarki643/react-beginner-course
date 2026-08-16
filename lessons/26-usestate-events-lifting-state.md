@@ -160,7 +160,7 @@ export function NameEcho() {
 
 As you type, the paragraph updates live. `e.target.value` is the text currently in the box.
 
-> This is called a **controlled input** — React state is the single source of truth for the field. We go much deeper in Class 28.
+> This is called a **controlled input** — React state is the single source of truth for the field. We go much deeper in Class 27.
 
 ---
 
@@ -235,7 +235,7 @@ Don’t memorise these. Keep handlers inline while learning and let TypeScript i
 
 On narrow screens the desktop nav links are hidden (`hidden md:flex`), so phone users can’t navigate. We’ll add a **hamburger button** that toggles a drop-down drawer of links. This is a textbook use of boolean state.
 
-> **For this class only:** our Navbar has **no ThemeToggle** (that arrives in Class 27) and **no react-router** (Class 30). The links are plain `<a href="#…">` anchors that jump to sections. We’ll swap in the theme toggle and router `<Link>` later.
+> **Where the Navbar is at:** the theme toggle is already in the bar (you added shadcn's `ModeToggle` in Class 22), and the links are still plain `<a href="#…">` anchors — React Router `<Link>`s arrive in **Class 28**. Today's new bit is the `open` state that drives the mobile menu. We keep the `ModeToggle` exactly where it is.
 
 Replace `src/components/layout/Navbar.tsx` with:
 
@@ -244,7 +244,8 @@ import { useState } from "react"
 import { Menu, X } from "lucide-react"
 import { navItems } from "@/data/navigation"
 import { siteConfig } from "@/data/site"
-import { Button, buttonVariants } from "@/components/ui/button"
+import { Button } from "@/components/ui/button"
+import { ModeToggle } from "@/components/mode-toggle"
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
@@ -269,15 +270,18 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-1">
+        {/* Right cluster: Resume, the theme toggle, and the mobile hamburger */}
+        <div className="flex items-center gap-2">
           <a
             href={siteConfig.resumeUrl}
             target="_blank"
             rel="noreferrer"
-            className={buttonVariants({ size: "sm", className: "hidden md:inline-flex" })}
+            className="hidden rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted md:inline-flex"
           >
             Resume
           </a>
+
+          <ModeToggle />
 
           {/* Hamburger — only on mobile */}
           <Button
@@ -306,6 +310,15 @@ export function Navbar() {
                 {item.label}
               </a>
             ))}
+            <a
+              href={siteConfig.resumeUrl}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setOpen(false)}
+              className="rounded-md px-3 py-2 text-sm font-medium hover:bg-muted"
+            >
+              Resume
+            </a>
           </div>
         </nav>
       )}
@@ -473,4 +486,4 @@ Two more things worth calling out:
 - Update **immutably**, and use the **functional form** `setX(prev => …)` whenever the next value depends on the current one (like a toggle).
 - TypeScript usually infers event types; annotate (`ChangeEvent`, `MouseEvent`) only for named handlers.
 - **Lift state up** to the closest common parent when siblings must share it: **data flows down** as props, **events flow up** as callbacks. **Derive** values from state rather than duplicating them.
-- Next class: **Class 27 — Custom Hooks, Context & Dark Mode**: we’ll bottle up reusable state logic in a `useLocalStorage` hook, share a value app-wide with the **Context API**, and add a working light/dark **theme toggle** (the `ThemeToggle` our Navbar is still missing).
+- Next class: **Class 27 — Forms with shadcn Field, React Hook Form & Zod**: we build the Contact form the professional way — typed values, real validation, and helpful error messages, with almost no boilerplate.

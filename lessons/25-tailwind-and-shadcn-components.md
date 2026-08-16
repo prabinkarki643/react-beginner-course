@@ -128,6 +128,8 @@ export function DemoCard() {
 
 **What you should see**: a neatly centred card with a border, rounded corners, comfortable padding, a bold heading and grey muted text. Notice the colour names — `text-muted-foreground` isn't a Tailwind default; it comes from **our violet theme** (more on that in 25.6).
 
+> **Want to go deeper?** There are hundreds more utilities than we can cover in one class. The official Tailwind documentation is excellent and searchable — bookmark it and look up any class you meet: **[tailwindcss.com/docs](https://tailwindcss.com/docs)**. Tip: in VS Code, the *Tailwind CSS IntelliSense* extension autocompletes class names and shows what each one does as you type.
+
 ---
 
 ## 25.3 Responsive prefixes: `sm:` `md:` `lg:`

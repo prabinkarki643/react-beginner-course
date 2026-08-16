@@ -1,7 +1,7 @@
-# Class 30: React Router v6
+# Class 28: React Router v6
 
 > **Time budget**: 1 hour (≈ 45 min teach + 15 min practice)
-> **Prerequisites**: Class 29 (React Hook Form + Zod — the finished Contact form and the full single-page portfolio)
+> **Prerequisites**: Class 27 (Forms with shadcn Field, React Hook Form & Zod — the finished Contact form and the full single-page portfolio)
 
 ## What You Will Learn
 - Why we use **client-side routing** so pages change instantly with no full reload
@@ -13,7 +13,7 @@
 
 ---
 
-## 30.1 Why routing? The problem with one big page
+## 28.1 Why routing? The problem with one big page
 
 Up to now our portfolio has been a **single page**. `App.tsx` renders every section — Hero, About, Skills, Projects, Contact — stacked one after another. That is fine for a portfolio, but real apps have **separate screens**: a home page, a dashboard, a settings page, and so on.
 
@@ -33,7 +33,7 @@ The tool that does this for React is **React Router**.
 
 ---
 
-## 30.2 Install React Router (pin version 6)
+## 28.2 Install React Router (pin version 6)
 
 Run this in your `my-portfolio` folder:
 
@@ -53,7 +53,7 @@ The exact number may differ — as long as it starts with `6`, you are good.
 
 ---
 
-## 30.3 The three core pieces
+## 28.3 The three core pieces
 
 React Router gives us three tags that always work together:
 
@@ -80,7 +80,7 @@ We will put `<BrowserRouter>` in `main.tsx` (once, at the very top), and `<Route
 
 ---
 
-## 30.4 Move the sections into a page
+## 28.4 Move the sections into a page
 
 Right now `App.tsx` renders the five sections directly. For routing, each **screen** should be its own component. So we lift the five portfolio sections into a new **page** component.
 
@@ -110,7 +110,7 @@ Nothing new here — we simply moved the five sections out of `App` and wrapped 
 
 ---
 
-## 30.5 A placeholder Dashboard page
+## 28.5 A placeholder Dashboard page
 
 We will build the real Dashboard next class. For now, create a simple **shell** so the `/dashboard` route has something to show.
 
@@ -133,7 +133,7 @@ export function DashboardPage() {
 
 ---
 
-## 30.6 The 404 page (the `*` route)
+## 28.6 The 404 page (the `*` route)
 
 What if someone types `/dashbored` (a typo) or `/random`? Without a catch-all, they would see a blank screen. We add one special route whose path is `*` — a **wildcard** that matches **anything** the other routes didn't.
 
@@ -159,7 +159,7 @@ Notice the `<Link to="/">` at the bottom — that is our first router link. We m
 
 ---
 
-## 30.7 Turn `App.tsx` into the router (with a shared layout)
+## 28.7 Turn `App.tsx` into the router (with a shared layout)
 
 Here is the clever part. The **Navbar** and **Footer** should appear on *every* page, so we keep them **outside** `<Routes>`. Only the middle bit — the `<main>` — changes per URL. That is our **shared layout**.
 
@@ -203,7 +203,7 @@ The walls (Navbar, Footer) stay; only the room's furniture (the page) swaps.
 
 ---
 
-## 30.8 Switch on routing in `main.tsx`
+## 28.8 Switch on routing in `main.tsx`
 
 `<Routes>` will not work until routing is switched on. We wrap the whole `<App />` in **`<BrowserRouter>`**. Do this **once**, in `main.tsx` — the mains switch for the whole app.
 
@@ -215,11 +215,11 @@ import { createRoot } from "react-dom/client"
 import { BrowserRouter } from "react-router-dom"
 import "./index.css"
 import App from "./App"
-import { ThemeProvider } from "@/context/theme-context"
+import { ThemeProvider } from "@/components/theme-provider"
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <ThemeProvider>
+    <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
       <BrowserRouter>
         <App />
       </BrowserRouter>
@@ -240,7 +240,7 @@ The Navbar and Footer stay on **all three**. That is the shared layout working.
 
 ---
 
-## 30.9 `<Link>` vs `<a>` — never reload again
+## 28.9 `<Link>` vs `<a>` — never reload again
 
 You might think: "Why not just use a normal `<a href="/dashboard">`?"
 
@@ -273,13 +273,13 @@ The `className` becomes a **function** that receives `{ isActive }`. When the us
 
 ---
 
-## 30.10 Update the Navbar to its final form
+## 28.10 Update the Navbar to its final form
 
 Now we wire our real navbar. Three things to notice:
 
 1. The **brand** on the left becomes `<Link to="/">` — clicking it always takes you home, no reload.
 2. A new **`<NavLink to="/dashboard">`** with active styling.
-3. The **section links** (`About`, `Skills`, `Projects`, `Contact`) stay as plain `<a href="#…">` — they scroll to sections that only exist on the **home page**. We keep the mobile menu and the `ThemeToggle` exactly as before.
+3. The **section links** (`About`, `Skills`, `Projects`, `Contact`) stay as plain `<a href="#…">` — they scroll to sections that only exist on the **home page**. We keep the mobile menu and the `ModeToggle` exactly as before.
 
 Update `src/components/layout/Navbar.tsx`:
 
@@ -289,8 +289,8 @@ import { Link, NavLink } from "react-router-dom"
 import { Menu, X } from "lucide-react"
 import { navItems } from "@/data/navigation"
 import { siteConfig } from "@/data/site"
-import { Button, buttonVariants } from "@/components/ui/button"
-import { ThemeToggle } from "@/components/theme-toggle"
+import { Button } from "@/components/ui/button"
+import { ModeToggle } from "@/components/mode-toggle"
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
@@ -313,12 +313,12 @@ export function Navbar() {
           </NavLink>
         </nav>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-2">
           <a href={siteConfig.resumeUrl} target="_blank" rel="noreferrer"
-             className={buttonVariants({ size: "sm", className: "hidden md:inline-flex" })}>
+             className="hidden rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted md:inline-flex">
             Resume
           </a>
-          <ThemeToggle />
+          <ModeToggle />
           <Button variant="ghost" size="icon" className="md:hidden"
                   aria-label="Toggle menu" onClick={() => setOpen((v) => !v)}>
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -335,6 +335,8 @@ export function Navbar() {
             ))}
             <Link to="/dashboard" onClick={() => setOpen(false)}
                   className="rounded-md px-3 py-2 text-sm hover:bg-muted">Dashboard</Link>
+            <a href={siteConfig.resumeUrl} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}
+               className="rounded-md px-3 py-2 text-sm font-medium hover:bg-muted">Resume</a>
           </div>
         </nav>
       )}
@@ -349,7 +351,7 @@ export function Navbar() {
 
 ---
 
-## 30.11 Dynamic URLs and `useParams` (a look ahead)
+## 28.11 Dynamic URLs and `useParams` (a look ahead)
 
 One more idea, so you recognise it later. Real apps often need URLs like:
 
@@ -400,16 +402,13 @@ src/
 │   ├── profile.ts
 │   ├── skills.ts
 │   └── projects.ts
-├── hooks/
-│   └── use-local-storage.ts
-├── context/
-│   └── theme-context.tsx
 ├── components/
-│   ├── ui/                   # button, card, badge, input, textarea, label, field…
+│   ├── ui/                   # button, card, badge, input, textarea, label, field, dropdown-menu…
+│   ├── theme-provider.tsx    # from Class 22
+│   ├── mode-toggle.tsx       # from Class 22
 │   ├── layout/
 │   │   ├── Navbar.tsx        # ← updated: <Link> + <NavLink>
 │   │   └── Footer.tsx
-│   ├── theme-toggle.tsx
 │   └── sections/
 │       ├── Hero.tsx
 │       ├── About.tsx

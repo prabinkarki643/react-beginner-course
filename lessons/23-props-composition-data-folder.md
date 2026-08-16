@@ -280,7 +280,6 @@ The **Hero** is the big top banner of your site. Notice how it **imports the dat
 // src/components/sections/Hero.tsx
 import { profile } from "@/data/profile"
 import { siteConfig } from "@/data/site"
-import { buttonVariants } from "@/components/ui/button"
 
 export function Hero() {
   return (
@@ -294,8 +293,18 @@ export function Hero() {
         </h1>
         <p className="max-w-prose text-lg text-muted-foreground">{profile.subheadline}</p>
         <div className="flex gap-3">
-          <a href="#projects" className={buttonVariants()}>View my work</a>
-          <a href="#contact" className={buttonVariants({ variant: "outline" })}>Contact me</a>
+          <a
+            href="#projects"
+            className="rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground"
+          >
+            View my work
+          </a>
+          <a
+            href="#contact"
+            className="rounded-md border px-5 py-2.5 text-sm font-medium"
+          >
+            Contact me
+          </a>
         </div>
       </div>
       <img src={profile.photo} alt={siteConfig.name}
@@ -309,6 +318,7 @@ export function Hero() {
 - `{profile.headline}` and `{profile.headlineAccent}` come straight from the data file.
 - The accent word is wrapped in a violet `<span className="text-primary">` — that is your brand colour.
 - `alt={siteConfig.name}` reuses the name you set in Class 22. **One source of truth.**
+- The two "buttons" are just ordinary `<a>` links with a few Tailwind classes for colour and padding — nothing special. In Class 25 you will meet shadcn's ready-made `<Button>` for a tidier version.
 
 The Tailwind classes (`grid`, `gap-10`, `text-4xl`…) are just styling — we study those properly in Class 25. For now, copy them and focus on **how props/data flow in**.
 

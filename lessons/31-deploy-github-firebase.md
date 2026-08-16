@@ -1,7 +1,7 @@
-# Class 33: Deploy — Build, GitHub & Firebase Hosting
+# Class 31: Deploy — Build, GitHub & Firebase Hosting
 
 > **Time budget**: 1 hour (≈ 45 min teach + 15 min practice)
-> **Prerequisites**: Class 32 (your **My Portfolio** app is complete — portfolio page, contact form, and the products Dashboard all working with `npm run dev`)
+> **Prerequisites**: Class 30 (your **My Portfolio** app is complete — portfolio page, contact form, and the products Dashboard all working with `npm run dev`)
 
 ## What You Will Learn
 - What a **production build** is, how to create one with `npm run build`, and how to preview it locally with `npm run preview`.
@@ -14,7 +14,7 @@ Congratulations for making it to the final class. Today you take everything you 
 
 ---
 
-## 33.1 What "deploying" actually means
+## 31.1 What "deploying" actually means
 
 Until now, your app has only ever run on **your computer**. When you type `npm run dev`, Vite starts a little development server at an address like `http://localhost:5173`. That address only exists on your machine — nobody else can visit it.
 
@@ -32,7 +32,7 @@ Let's go.
 
 ---
 
-## 33.2 The production build — `npm run build`
+## 31.2 The production build — `npm run build`
 
 Your source code (all those `.tsx` files, imports, and Tailwind classes) is written for **humans to read**. A web browser doesn't understand `.tsx`, and it certainly doesn't understand `@/components/...` imports. Someone has to translate your code into plain HTML, CSS and JavaScript that every browser understands, and make it as small and fast as possible.
 
@@ -92,7 +92,7 @@ Press `Ctrl + C` in the terminal to stop the preview.
 
 ---
 
-## 33.3 Push to GitHub with the `gh` CLI
+## 31.3 Push to GitHub with the `gh` CLI
 
 Before publishing, let's save your code to **GitHub**. This gives you a backup, a shareable link for your CV, and a permanent home for the project. We'll use the **GitHub CLI (`gh`)** from Class 19.
 
@@ -158,7 +158,7 @@ git push
 
 ---
 
-## 33.4 Publish with Firebase Hosting
+## 31.4 Publish with Firebase Hosting
 
 **Firebase Hosting** is a free service from Google that serves static websites (exactly what our `dist/` folder is) on fast servers with a proper `https://` address. It's a perfect fit for a Vite + React app.
 
@@ -220,7 +220,7 @@ Two things matter most here:
 
 ---
 
-## 33.5 The `firebase.json` file (and why the SPA rewrite matters)
+## 31.5 The `firebase.json` file (and why the SPA rewrite matters)
 
 `firebase init hosting` creates two files in your project:
 
@@ -254,7 +254,7 @@ Let's read the important parts:
 
 ### Why the rewrite is essential
 
-Your app uses **React Router** (Class 30). When someone is on your live site and clicks the "Dashboard" link, React Router changes the URL to `/dashboard` *inside the browser* — no new file is requested from the server. That works perfectly.
+Your app uses **React Router** (Class 28). When someone is on your live site and clicks the "Dashboard" link, React Router changes the URL to `/dashboard` *inside the browser* — no new file is requested from the server. That works perfectly.
 
 But what happens if a visitor **types `https://your-site.web.app/dashboard` directly**, or **refreshes** the page while on `/dashboard`? The browser now asks Firebase's server for a file at `/dashboard`. There is no such file — your `dist/` only contains `index.html`. Without help, the server would return a **404 Not Found**.
 
@@ -264,7 +264,7 @@ The rewrite rule solves this. `"source": "**"` means *any* address, and `"destin
 
 ---
 
-## 33.6 Deploy — go live!
+## 31.6 Deploy — go live!
 
 You have a build, a `firebase.json`, and you're logged in. Time to publish.
 
@@ -317,7 +317,7 @@ Build, deploy, and save your code to GitHub. That's the whole professional workf
 
 ---
 
-## 33.7 A quick word on environment variables
+## 31.7 A quick word on environment variables
 
 You may have heard of **environment variables** — a way to store settings (like secret API keys) *outside* your code. In a Vite project they live in a file called `.env` and **must start with the prefix `VITE_`** to be visible to your app. You read them with `import.meta.env`:
 
@@ -363,10 +363,11 @@ Take a moment. You started this course not knowing how to write a single line of
 
 - **HTML, CSS and JavaScript** — the foundations of every website (Classes 1–18).
 - **TypeScript** — types that catch mistakes before they happen (Class 20).
-- **React** — components, props, state, lists, effects and custom hooks (Classes 21–27).
-- **Real forms** — controlled inputs, React Hook Form and Zod validation (Classes 28–29).
-- **Routing** — multiple pages with React Router (Class 30).
-- **Real data** — Axios and React Query, with proper loading, error and empty states, plus mutations (Classes 31–32).
+- **React** — components, props, state, lists and conditional rendering (Classes 21–26).
+- **Styling & theming** — Tailwind CSS, shadcn/ui and a dark/light theme (Classes 22 and 25).
+- **Real forms** — shadcn Field, React Hook Form and Zod validation (Class 27).
+- **Routing** — multiple pages with React Router (Class 28).
+- **Real data** — Axios and React Query, with proper loading, error and empty states, plus mutations (Classes 29–30).
 - **Shipping** — build, Git, GitHub and a live Firebase deployment (this class).
 
 You built a complete, modern, professional-looking **portfolio and dashboard** — the kind of project real junior developers show at interviews — and you put it on the internet. That is a genuine achievement. Be proud of it.
@@ -377,9 +378,10 @@ You built a complete, modern, professional-looking **portfolio and dashboard** �
 - **Testing** — tools like Vitest and Playwright let you write tests that automatically check your app still works after every change. We only mentioned these; they're worth learning next.
 - **Animations and polish** — libraries like Framer Motion add smooth, delightful motion to your interfaces.
 - **Keep building.** The single best way to improve is to build your *own* ideas. Clone a website you like. Turn a spreadsheet into an app. Every project teaches you something new.
+- **Look under the hood (optional).** The bonus **Class 32** opens up custom hooks, the Context API and providers — explaining exactly how the shadcn theme recipe you pasted back in Class 22 actually works.
 
 **Ready for full-stack?** When you want to add real servers, databases and authentication, continue with the **MERN course** (MongoDB, Express, React, Node) at `/triton-college/react-node-course/`. It picks up exactly where the React skills you now have leave off.
 
-Thank you for your curiosity and your hard work throughout these 33 classes. It has been a pleasure teaching you. Now go and build something wonderful.
+Thank you for your curiosity and your hard work throughout this course. It has been a pleasure teaching you. Now go and build something wonderful.
 
 — *Er. Prabin Karki*

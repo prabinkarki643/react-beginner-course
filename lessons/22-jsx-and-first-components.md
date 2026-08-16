@@ -9,6 +9,7 @@
 - What a **component** is, and why its name **must start with a capital letter**
 - How to **export** a component from one file and **import** it into another
 - Build your first real components: a `Navbar` and a `Footer`, powered by a `data/` folder
+- Add a **dark / light theme** in minutes with shadcn's ready-made theming recipe
 
 ---
 
@@ -32,7 +33,7 @@ By the **end of today** it will look like this — the new files are marked:
 
 ```
 src/
-├── main.tsx
+├── main.tsx              ← edited today (wrap app in ThemeProvider)
 ├── App.tsx              ← rewritten today
 ├── index.css
 ├── lib/
@@ -44,7 +45,10 @@ src/
 │   └── navigation.ts    ← NEW (the nav menu)
 └── components/
     ├── ui/
-    │   └── button.tsx
+    │   ├── button.tsx
+    │   └── dropdown-menu.tsx  ← NEW (added for the theme menu)
+    ├── theme-provider.tsx     ← NEW (shadcn's theming recipe)
+    ├── mode-toggle.tsx        ← NEW (the light/dark/system switch)
     └── layout/
         ├── Navbar.tsx   ← NEW
         └── Footer.tsx   ← NEW
@@ -318,7 +322,7 @@ export const navItems: NavItem[] = [
 
 Now the fun part. We will build a static navigation bar that reads its brand name and links **from the data files** we just made.
 
-We are keeping today's `Navbar` deliberately **simple**: no dark-mode toggle, no mobile menu, no page routing. Those arrive later — the mobile menu in **Class 26** (useState), the theme toggle in **Class 27**, and React Router links in **Class 30**. For now, plain `<a href={item.href}>` links are perfect.
+We are keeping today's `Navbar` deliberately **simple**: plain `<a href={item.href}>` links, no mobile menu and no page routing yet. Those arrive later — the mobile menu in **Class 26** (useState) and React Router links in **Class 28**. We *will* add a **dark/light theme toggle** to it at the end of today (section 22.9), once the bar itself is built.
 
 Create **`src/components/layout/Navbar.tsx`**:
 
@@ -418,7 +422,190 @@ Two neat details:
 
 ---
 
-## 22.9 Step 5 — Wire It Together in `App.tsx`
+## 22.9 Step 5 — Add a Dark / Light Theme (shadcn's way)
+
+Here is one of the nicest things about shadcn/ui: **theming is built in**. Every shadcn colour (`bg-background`, `text-foreground`, `bg-primary`…) already has a light value and a dark value defined in `src/index.css`. To switch between them, we just need to add or remove the class `dark` on the `<html>` element. shadcn even gives us the code to do it — we simply paste in two small files.
+
+> Don't worry about *how* these two files work internally yet (they use `createContext`, `useEffect`, and so on). Today you just **paste and use** them. The optional **Class 32** opens them up and explains every line.
+
+### 1. The theme provider
+
+Create **`src/components/theme-provider.tsx`** and paste shadcn's official recipe exactly:
+
+```tsx
+// src/components/theme-provider.tsx
+import { createContext, useContext, useEffect, useState } from "react"
+
+type Theme = "dark" | "light" | "system"
+
+type ThemeProviderProps = {
+  children: React.ReactNode
+  defaultTheme?: Theme
+  storageKey?: string
+}
+
+type ThemeProviderState = {
+  theme: Theme
+  setTheme: (theme: Theme) => void
+}
+
+const initialState: ThemeProviderState = {
+  theme: "system",
+  setTheme: () => null,
+}
+
+const ThemeProviderContext = createContext<ThemeProviderState>(initialState)
+
+export function ThemeProvider({
+  children,
+  defaultTheme = "system",
+  storageKey = "vite-ui-theme",
+  ...props
+}: ThemeProviderProps) {
+  const [theme, setTheme] = useState<Theme>(
+    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme,
+  )
+
+  useEffect(() => {
+    const root = window.document.documentElement
+    root.classList.remove("light", "dark")
+
+    if (theme === "system") {
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
+        .matches
+        ? "dark"
+        : "light"
+      root.classList.add(systemTheme)
+      return
+    }
+
+    root.classList.add(theme)
+  }, [theme])
+
+  const value = {
+    theme,
+    setTheme: (theme: Theme) => {
+      localStorage.setItem(storageKey, theme)
+      setTheme(theme)
+    },
+  }
+
+  return (
+    <ThemeProviderContext.Provider {...props} value={value}>
+      {children}
+    </ThemeProviderContext.Provider>
+  )
+}
+
+export function useTheme() {
+  const context = useContext(ThemeProviderContext)
+  if (context === undefined)
+    throw new Error("useTheme must be used within a ThemeProvider")
+  return context
+}
+```
+
+In plain words: it remembers the chosen theme (even after a refresh, using `localStorage`) and adds the right class to `<html>`. `"system"` follows the visitor's operating-system setting.
+
+### 2. The toggle button
+
+The toggle is a little dropdown menu (Light / Dark / System), so first add shadcn's `dropdown-menu` component:
+
+```bash
+npx shadcn@latest add dropdown-menu
+```
+
+Then create **`src/components/mode-toggle.tsx`**:
+
+```tsx
+// src/components/mode-toggle.tsx
+import { Moon, Sun } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { useTheme } from "@/components/theme-provider"
+
+export function ModeToggle() {
+  const { setTheme } = useTheme()
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline" size="icon">
+          <Sun className="size-5 scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
+          <Moon className="absolute size-5 scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
+          <span className="sr-only">Toggle theme</span>
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem onClick={() => setTheme("light")}>Light</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setTheme("dark")}>Dark</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setTheme("system")}>System</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+```
+
+The sun icon shows in light mode and the moon in dark mode — the Tailwind `dark:` classes swap them automatically.
+
+### 3. Wrap the app so the theme reaches every component
+
+Open **`src/main.tsx`** and wrap `<App />` in the `ThemeProvider`:
+
+```tsx
+// src/main.tsx
+import { StrictMode } from "react"
+import { createRoot } from "react-dom/client"
+import "./index.css"
+import App from "./App"
+import { ThemeProvider } from "@/components/theme-provider"
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
+      <App />
+    </ThemeProvider>
+  </StrictMode>,
+)
+```
+
+### 4. Drop the toggle into the Navbar
+
+Finally, show the toggle in the bar. In **`Navbar.tsx`**, add the import at the top:
+
+```tsx
+import { ModeToggle } from "@/components/mode-toggle"
+```
+
+…and replace the single **Resume** link with a small right-hand cluster that holds both the Resume link and the toggle:
+
+```tsx
+{/* Right side: Resume + theme toggle */}
+<div className="flex items-center gap-2">
+  <a
+    href={siteConfig.resumeUrl}
+    target="_blank"
+    rel="noreferrer"
+    className="rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted"
+  >
+    Resume
+  </a>
+  <ModeToggle />
+</div>
+```
+
+Save everything. A **theme button** now sits in your navbar — click it and choose **Dark**. The whole page flips to dark colours instantly, because every shadcn colour already knew its dark value. Reload the page: your choice sticks. **That is shadcn theming — a few pasted lines and you have professional dark mode.**
+
+> **Short on time?** The theme is a self-contained 5-minute paste. If a class runs long, set it as homework and move on — nothing later depends on it.
+
+---
+
+## 22.10 Step 6 — Wire It Together in `App.tsx`
 
 Finally, replace the hello-button `App.tsx` with our real layout: the `Navbar` at the top, a temporary `<main>` in the middle, and the `Footer` at the bottom. The real page sections (Hero, About, Skills, Projects, Contact) arrive over the next classes — for now a placeholder heading marks the spot.
 
@@ -446,9 +633,11 @@ export default function App() {
 
 Save. In the browser you should now see:
 
-- a **sticky navigation bar** at the top with your name on the left, About / Skills / Projects / Contact in the middle (on wider screens), and a **Resume** button on the right;
+- a **sticky navigation bar** at the top with your name on the left, About / Skills / Projects / Contact in the middle (on wider screens), and a **Resume** button plus a **theme toggle** on the right;
 - a large **placeholder heading**;
 - a **footer** with the year, your name, and three social icons.
+
+Click the theme button and pick **Dark** — the whole page should switch instantly.
 
 That is three components — `App`, `Navbar`, `Footer` — snapped together like LEGO bricks, all fed by one `data/` folder.
 
@@ -473,4 +662,5 @@ That is three components — `App`, `Navbar`, `Footer` — snapped together like
 - A **component** is a function that returns JSX. Its name **must start with a capital letter** or React treats it as a plain HTML tag.
 - Use **`export`** (default for `App`, named for the rest) and **`import`** with the `@/` alias to move components between files.
 - Separating **data** (`data/`) from **presentation** (`components/`) means one edit updates the whole site.
+- **shadcn ships theming**: paste `theme-provider.tsx` + `mode-toggle.tsx`, wrap the app, and you have persistent dark/light mode — no CSS to write.
 - Next class: **Props, composition & the data folder** — we make components reusable by passing them data through **props**, and build the `Hero` and `About` sections from a typed `profile.ts`.
