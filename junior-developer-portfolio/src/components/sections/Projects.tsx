@@ -1,83 +1,82 @@
+import { useState } from "react"
 import { projects } from "@/data/projects"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { Button, buttonVariants } from "@/components/ui/button"
 
 export function Projects() {
-  // Early return: an empty-state message when there is nothing to show.
-  if (projects.length === 0) {
-    return (
-      <section id="projects" className="mx-auto max-w-6xl px-4 py-20">
-        <h2 className="mb-8 text-2xl font-semibold">Projects</h2>
-        <div className="rounded-xl border border-dashed p-10 text-center text-muted-foreground">
-          <p className="font-medium">No projects yet.</p>
-          <p className="text-sm">Once I ship something, it will show up here.</p>
-        </div>
-      </section>
-    )
-  }
+  // The lifted state: which tag is active, or null for "All".
+  const [activeTag, setActiveTag] = useState<string | null>(null)
+
+  // Build the list of unique tech tags from every project.
+  const allTags = Array.from(new Set(projects.flatMap((p) => p.tech)))
+
+  // If a tag is active, keep only projects that include it.
+  const visibleProjects = activeTag
+    ? projects.filter((p) => p.tech.includes(activeTag))
+    : projects
 
   return (
     <section id="projects" className="mx-auto max-w-6xl px-4 py-20">
-      <h2 className="mb-8 text-2xl font-semibold">Projects</h2>
+      <h2 className="mb-6 text-2xl font-semibold">Projects</h2>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        {projects.map((project) => (
-          <article key={project.title} className="overflow-hidden rounded-xl border">
-            <div className="relative">
-              <img
-                src={project.image}
-                alt={project.title}
-                className="h-44 w-full object-cover"
-              />
-              {/* && : the badge only appears when featured is true */}
-              {project.featured && (
-                <span className="absolute left-3 top-3 rounded-full bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground">
-                  Featured
-                </span>
-              )}
-            </div>
+      {/* Filter buttons — data down (activeTag), callback up (setActiveTag) */}
+      <div className="mb-8 flex flex-wrap gap-2">
+        <Button
+          variant={activeTag === null ? "default" : "outline"}
+          size="sm"
+          onClick={() => setActiveTag(null)}
+        >
+          All
+        </Button>
+        {allTags.map((tag) => (
+          <Button
+            key={tag}
+            variant={activeTag === tag ? "default" : "outline"}
+            size="sm"
+            onClick={() => setActiveTag(tag)}
+          >
+            {tag}
+          </Button>
+        ))}
+      </div>
 
-            <div className="flex flex-col gap-3 p-5">
-              <h3 className="text-lg font-semibold">{project.title}</h3>
-              <p className="text-sm text-muted-foreground">{project.description}</p>
-
-              {/* a small list of tech tags */}
-              <ul className="flex flex-wrap gap-2">
-                {project.tech.map((tech) => (
-                  <li
-                    key={tech}
-                    className="rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground"
-                  >
-                    {tech}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-2 flex gap-3">
-                {/* ternary-style: each link only shows if that URL exists */}
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-sm font-medium text-primary hover:underline"
-                  >
-                    Live demo
-                  </a>
-                )}
+      {/* The list, filtered by the same state */}
+      {visibleProjects.length > 0 ? (
+        <div className="grid gap-6 sm:grid-cols-2">
+          {visibleProjects.map((project) => (
+            <Card key={project.title}>
+              <CardHeader>
+                <CardTitle>{project.title}</CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-4">
+                <p className="text-sm text-muted-foreground">{project.description}</p>
+                <div className="flex flex-wrap gap-2">
+                  {project.tech.map((t) => (
+                    <Badge key={t} variant="secondary">
+                      {t}
+                    </Badge>
+                  ))}
+                </div>
                 {project.sourceUrl && (
                   <a
                     href={project.sourceUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-sm font-medium text-muted-foreground hover:text-foreground hover:underline"
+                    className={buttonVariants({ variant: "outline", size: "sm", className: "w-fit" })}
                   >
-                    Source code
+                    View source
                   </a>
                 )}
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      ) : (
+        <p className="rounded-lg border border-dashed p-8 text-center text-muted-foreground">
+          No projects use “{activeTag}” yet. Try another filter.
+        </p>
+      )}
     </section>
   )
 }
