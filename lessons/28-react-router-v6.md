@@ -167,6 +167,7 @@ Update `src/App.tsx`:
 
 ```tsx
 import { Routes, Route } from "react-router-dom"
+import { Toaster } from "sonner"
 import { Navbar } from "@/components/layout/Navbar"
 import { Footer } from "@/components/layout/Footer"
 import { PortfolioPage } from "@/pages/PortfolioPage"
@@ -185,6 +186,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <Toaster richColors position="top-center" />
     </div>
   )
 }
@@ -198,6 +200,7 @@ Read it top to bottom:
   - `/dashboard` → the dashboard shell
   - `*` → the 404 page for anything else
 - **`<Footer />`** — always visible.
+- **`<Toaster />`** — kept from Class 27 (it stays outside `<Routes>`) so your contact-form success toasts still appear.
 
 The walls (Navbar, Footer) stay; only the room's furniture (the page) swaps.
 
@@ -207,24 +210,24 @@ The walls (Navbar, Footer) stay; only the room's furniture (the page) swaps.
 
 `<Routes>` will not work until routing is switched on. We wrap the whole `<App />` in **`<BrowserRouter>`**. Do this **once**, in `main.tsx` — the mains switch for the whole app.
 
-Update `src/main.tsx`:
+Your `main.tsx` already wraps `<App />` in `<ThemeProvider>` (the scaffold set that up back in Class 22). We simply add `<BrowserRouter>` **inside** it. Update `src/main.tsx`:
 
 ```tsx
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
 import { BrowserRouter } from "react-router-dom"
 import "./index.css"
-import App from "./App"
-import { ThemeProvider } from "@/components/theme-provider"
+import App from "./App.tsx"
+import { ThemeProvider } from "@/components/theme-provider.tsx"
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
+    <ThemeProvider>
       <BrowserRouter>
         <App />
       </BrowserRouter>
     </ThemeProvider>
-  </StrictMode>,
+  </StrictMode>
 )
 ```
 
