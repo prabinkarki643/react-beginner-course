@@ -75,6 +75,10 @@ npm run preview   # serves the built site locally to check it
 
 > **Tip:** if `npm run dev` complains about your Node version, install a newer one. With **nvm**: `nvm install 22 && nvm use 22`.
 
+## ✅ React Project Essentials (cheat sheet)
+
+Building your own React project? Follow **[REACT_PROJECT_CHECKLIST.md](REACT_PROJECT_CHECKLIST.md)** — a one-page recipe of the tools and habits from the course (shadcn Vite setup, Tailwind, shadcn/ui components, React Hook Form + Zod, React Router, Axios + React Query, and free deployment), each linked to the lesson that teaches it.
+
 ## 🎓 Project Presentation (Defence)
 
 Preparing to present your project? Read **[PRESENTATION_FORMAT.md](PRESENTATION_FORMAT.md)** — a slide-by-slide guide to the 10-slide defence format, with examples for each slide, ready-made diagrams, a live-demo checklist and the questions examiners commonly ask.
@@ -146,6 +150,7 @@ react-beginner-course/
 ├── README.md                     # This file — public-facing overview
 ├── SUMMARY.md                    # Detailed curriculum + per-class checklists
 ├── PRESENTATION_FORMAT.md        # Guide for the project defence presentation
+├── REACT_PROJECT_CHECKLIST.md    # One-page recipe for any React + TS project
 ├── CLAUDE.md                     # Project instructions for Claude Code
 ├── .gitignore
 ├── assets/                       # Images, diagrams and screenshots
