@@ -33,6 +33,52 @@ By the end of this course, every student will be able to:
 
 From Class 21 the whole class builds **one project**, section by section, learning each React concept exactly when the portfolio needs it. The result is a polished, **data-driven developer portfolio** (Hero, About, Skills, Projects, Contact) plus a small **dashboard** that fetches live data from the **DummyJSON** public API. All content lives in a `src/data/` folder so students customise the site by editing data, not markup. The finished app is pushed to GitHub and deployed live to **Firebase Hosting**.
 
+## 📦 Reference Projects (runnable code)
+
+This repo contains **two complete, working example apps** — both built with the exact stack taught in the course (Vite + React + TypeScript + Tailwind CSS + shadcn/ui). Read the code, run them, and use them as a template for your own project. Everything is data-driven: to change the content, you edit files in `src/data/`.
+
+### 1. `junior-developer-portfolio/` — the project we built in class
+
+The data-driven developer portfolio we built together, section by section: Hero, About, Skills, Projects and Contact, with **dark/light theming**, a **validated contact form** (React Hook Form + Zod) and a **products dashboard** (Axios + React Query). This is the one to study first — every part maps to a lesson.
+
+![Junior Developer Portfolio](assets/junior-dev-portfolio.png)
+
+### 2. `school-portfolio/` — an extra multi-page example
+
+A modern, **multi-page school website** built with the *same patterns* you already know — **React Router** pages, a `src/data/` content folder, an **RHF + Zod contact form** that opens Gmail, an **embedded Google Map**, and dark mode. It shows how the same skills apply to a completely different kind of website.
+
+![School Portfolio](assets/school-portfolio.png)
+
+### ▶️ How to run a reference project locally
+
+Both projects need **Node.js 20.19+ (or 22 LTS)** — check with `node -v`. From the repo root:
+
+```bash
+# 1. Move into the project you want to run
+cd junior-developer-portfolio      # or:  cd school-portfolio
+
+# 2. Install the dependencies (first time only)
+npm install
+
+# 3. Start the development server
+npm run dev
+```
+
+Open the URL it prints — usually **http://localhost:5173** — in your browser. Save any file and the page updates instantly (hot reload).
+
+To create a production build and preview it:
+
+```bash
+npm run build     # outputs the site to the dist/ folder
+npm run preview   # serves the built site locally to check it
+```
+
+> **Tip:** if `npm run dev` complains about your Node version, install a newer one. With **nvm**: `nvm install 22 && nvm use 22`.
+
+## 🎓 Project Presentation (Defence)
+
+Preparing to present your project? Read **[PRESENTATION_FORMAT.md](PRESENTATION_FORMAT.md)** — a slide-by-slide guide to the 10-slide defence format, with examples for each slide, ready-made diagrams, a live-demo checklist and the questions examiners commonly ask.
+
 ## Course Structure
 
 | Phase | Classes | Topic | Weeks |
@@ -97,17 +143,20 @@ Full step-by-step setup instructions are in [Class 1](lessons/01-prerequisites-a
 
 ```
 react-beginner-course/
-├── README.md                  # This file — public-facing overview
-├── SUMMARY.md                 # Detailed curriculum + per-class checklists
-├── CLAUDE.md                  # Project instructions for Claude Code
+├── README.md                     # This file — public-facing overview
+├── SUMMARY.md                    # Detailed curriculum + per-class checklists
+├── PRESENTATION_FORMAT.md        # Guide for the project defence presentation
+├── CLAUDE.md                     # Project instructions for Claude Code
 ├── .gitignore
-├── assets/                    # Images and diagrams
-└── lessons/                   # 32 class files (Markdown)
-    ├── 01-prerequisites-and-setup.md
-    ├── 02-html-introduction.md
-    ├── ... (29 more) ...
-    ├── 31-deploy-github-firebase.md
-    └── 32-bonus-hooks-context-providers.md
+├── assets/                       # Images, diagrams and screenshots
+├── lessons/                      # 32 class files (Markdown)
+│   ├── 01-prerequisites-and-setup.md
+│   ├── 02-html-introduction.md
+│   ├── ... (29 more) ...
+│   ├── 31-deploy-github-firebase.md
+│   └── 32-bonus-hooks-context-providers.md
+├── junior-developer-portfolio/   # Reference project #1 (the course project)
+└── school-portfolio/             # Reference project #2 (multi-page school site)
 ```
 
 ## How To Use This Course
