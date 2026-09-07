@@ -466,6 +466,28 @@ These are perfect: read widely, written seldom.
 
 ---
 
+## 32.6 Handy Resources & Tools
+
+A short, hand-picked toolkit to keep learning and to find assets for your own projects. Bookmark these — you will come back to them often.
+
+### Keep learning
+
+| Resource | What it is |
+|----------|------------|
+| [React + TypeScript crash course (YouTube playlist)](https://www.youtube.com/playlist?list=PLC3y8-rFHvwi1AXijGTKM0BKtHzVC-LSK) | A free video series that revisits React with TypeScript — great for reinforcing everything in this course at your own pace. |
+| [react.dev](https://react.dev) | The official React docs. The **Learn** and **Reference** sections are the best place to look things up. |
+
+### Free assets for your projects
+
+| Resource | Use it for |
+|----------|-----------|
+| [Unsplash](https://unsplash.com/) | High-quality, free stock photos and background images (this is where our portfolio images come from). |
+| [Flaticon](https://www.flaticon.com/) | Free vector icons and stickers — handy when Lucide doesn't have exactly what you need. |
+
+> **A note on licensing & credit.** These sites are free, but always check each item's licence. Unsplash photos are free to use; some Flaticon icons ask for a small attribution link. When in doubt, credit the author — it is good practice and keeps you on the right side of the rules.
+
+---
+
 ## Practice Exercises
 
 1. **Build `useCounter`** — Write a custom hook `useCounter(initial = 0)` in `src/hooks/useCounter.ts` that returns `{ count, increment, decrement, reset }`. Use it in a small component with three buttons. (Hint: `setCount((c) => c + 1)`.)
