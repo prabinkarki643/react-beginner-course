@@ -1,6 +1,19 @@
-# React Beginner Course — HTML, CSS, JavaScript & React
+# Web Development Courses — React, then Node & MongoDB
 
-A complete **32-class** beginner course (31 core classes + 1 optional bonus) taking BCA second-semester students from zero web development knowledge to building and deploying a modern React application.
+Two complete beginner courses, taught in order, taking BCA second-semester students from zero to a deployed **full-stack** application.
+
+| | Course | Classes | You build |
+| --- | --- | --- | --- |
+| **1** | [React Beginner](#course-1--react-beginner) — HTML, CSS, JavaScript, TypeScript, React | **32** | A data-driven developer portfolio + dashboard |
+| **2** | [Node, Express & MongoDB](todo-mern-project/README.md) — the backend half | **23** | A multi-user Todo API with authentication, plus its React client |
+
+Start with Course 1. Course 2 assumes you have finished it.
+
+---
+
+## Course 1 — React Beginner
+
+A **32-class** course (31 core classes + 1 optional bonus) taking students from zero web development knowledge to building and deploying a modern React application.
 
 ## Instructor
 
@@ -147,21 +160,32 @@ Full step-by-step setup instructions are in [Class 1](lessons/01-prerequisites-a
 
 ```
 react-beginner-course/
-├── README.md                     # This file — public-facing overview
-├── SUMMARY.md                    # Detailed curriculum + per-class checklists
-├── PRESENTATION_FORMAT.md        # Guide for the project defence presentation
-├── REACT_PROJECT_CHECKLIST.md    # One-page recipe for any React + TS project
+├── README.md                     # This file — overview of both courses
 ├── CLAUDE.md                     # Project instructions for Claude Code
 ├── .gitignore
 ├── assets/                       # Images, diagrams and screenshots
+│
+├── ── Course 1 — React ──────────────────────────────────
+├── SUMMARY.md                    # Curriculum + per-class checklists
+├── PRESENTATION_FORMAT.md        # Guide for the project defence
+├── REACT_PROJECT_CHECKLIST.md    # One-page recipe for any React + TS project
 ├── lessons/                      # 32 class files (Markdown)
 │   ├── 01-prerequisites-and-setup.md
-│   ├── 02-html-introduction.md
-│   ├── ... (29 more) ...
-│   ├── 31-deploy-github-firebase.md
+│   ├── ... (30 more) ...
 │   └── 32-bonus-hooks-context-providers.md
 ├── junior-developer-portfolio/   # Reference project #1 (the course project)
-└── school-portfolio/             # Reference project #2 (multi-page school site)
+├── school-portfolio/             # Reference project #2 (multi-page school site)
+│
+└── ── Course 2 — Node, Express & MongoDB ────────────────
+    └── todo-mern-project/
+        ├── README.md             # Course index + per-class checklists
+        ├── NODE-EXPRESS-COURSE.MD    # Shareable course overview
+        ├── lessons/              # 23 class files
+        │   ├── 01-how-the-web-works.md
+        │   ├── ... (21 more) ...
+        │   └── 23-deploy-the-webapp.md
+        ├── backend/              # Built live in class, from Class 3
+        └── webapp/               # Students create this in Class 19
 ```
 
 ## How To Use This Course
@@ -179,9 +203,36 @@ react-beginner-course/
 3. Each lesson file in `lessons/` is the **single source of truth** for that class — teach from it directly.
 4. Use the **Practice Exercises** at the end of each lesson as in-class or homework tasks.
 
+---
+
+## Course 2 — Node, Express & MongoDB (Todo MERN)
+
+**→ [todo-mern-project/README.md](todo-mern-project/README.md)**
+
+Once Course 1 is finished, students can build a front end but have never owned any data — everything they fetch comes from JSONPlaceholder or DummyJSON. Course 2 is the other half.
+
+A **23-class** course building a real, multi-user **Todo API** in Express + TypeScript with MongoDB Atlas:
+
+- Accounts: register, log in with **JWT**, view and edit your profile, change your password
+- **Forgot password** by emailed six-digit code — single use, time limited, attempt limited
+- **Todo CRUD** where every todo has an owner, so one user can never see or touch another's
+- Filtering, case-insensitive search, sorting and pagination
+- Tested with **Postman**, deployed to **Render** with a production Atlas database
+
+Then five more classes connect a React front end to it — auth screens, the full account journey, todo CRUD with React Query, and a Firebase deployment pointed at the live API.
+
+| Part | Classes | Topic |
+| --- | --- | --- |
+| A | 1–18 | The backend, built together in class |
+| B | 19–23 | The web app, for students to complete afterwards |
+
+**Schedule**: 3 classes per week, 60 minutes per class — roughly 8 weeks.
+
+New accounts needed (all free, no card): **MongoDB Atlas**, **Mailtrap**, **Render**.
+
 ## Related Courses
 
-- **Full-Stack / MERN continuation**: `../react-node-course/` — for students who want to learn the backend (Express + MongoDB + Mongoose), JWT authentication, file uploads, and payment integration after completing this course.
+- **Advanced MERN**: `../react-node-course/` — for students who want to go further after Course 2: file uploads with Multer, payment integration, booking systems, Mongo aggregation and larger final-year projects.
 
 ## Licence
 
