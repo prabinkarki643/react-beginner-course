@@ -286,28 +286,23 @@ import connectDB from "./config/database";
 
 > **Remember this by the symptom.** "My `.env` value is there when I print it in `index.ts`, but another file sees `undefined`." That is always this, and it is always fixed by moving `dotenv` to the top.
 
-### Fail loudly when a setting is missing
+### Should we check the settings are there?
 
-A missing `MONGODB_URI` should not produce a confusing crash forty lines later. Check up front:
+A fair instinct: stop the server immediately if something essential is missing, rather than failing confusingly later.
 
-```ts
-// backend/src/index.ts  (just after the imports)
+But look at what the code actually reads **today** — `PORT` and `CLIENT_URL`, and both have sensible fallbacks. There is nothing yet that the app cannot run without. A check for `MONGODB_URI` now would be checking a value nothing reads until Class 6, and you would be right to ask what it is for.
 
-// Without these two the app cannot work: there is nowhere to store data, and
-// nothing to sign tokens with. Better to stop now with a clear message than to
-// start up and fail strangely later.
-if (!process.env.MONGODB_URI || !process.env.JWT_SECRET) {
-  console.error(
-    "Missing MONGODB_URI or JWT_SECRET.\n" +
-      "Copy .env.example to .env and fill both in:  cp .env.example .env"
-  );
-  process.exit(1);
-}
-```
+So each check arrives **with the thing that needs it**:
 
-**Behaviour:** rename your `.env` to `.env.bak` and run `npm run dev`. You get those two lines and the process stops. Rename it back and the server starts normally.
+| Setting | Checked in | Where |
+| --- | --- | --- |
+| `MONGODB_URI` | Class 6 | `config/database.ts`, where the connection is opened |
+| `JWT_SECRET` | Class 11 | at start-up, where tokens are first signed |
+| `SMTP_*` | Class 14 | `config/mail.ts`, the first time an email is sent |
 
-`process.exit(1)` ends the program immediately. The `1` means "finished because something went wrong" — `0` would mean success. Render reads that number in Class 18 to decide whether your deployment worked.
+That is a habit worth taking with you: **validate a setting at the point it becomes required**, not before. A guard on a variable nothing reads is noise, and noise is what people learn to ignore.
+
+What stays today is the part that genuinely matters — `.env`, `.env.example`, and loading dotenv first.
 
 ---
 
@@ -319,14 +314,6 @@ if (!process.env.MONGODB_URI || !process.env.JWT_SECRET) {
 import "dotenv/config";
 
 import express, { type Express, type Request, type Response } from "express";
-
-if (!process.env.MONGODB_URI || !process.env.JWT_SECRET) {
-  console.error(
-    "Missing MONGODB_URI or JWT_SECRET.\n" +
-      "Copy .env.example to .env and fill both in:  cp .env.example .env"
-  );
-  process.exit(1);
-}
 
 const app: Express = express();
 const PORT: number = Number(process.env.PORT) || 4000;
@@ -370,7 +357,7 @@ git commit -m "Add folder structure, packages and .env handling"
 | `.env` appears in `git status` | Missing from `.gitignore` | Add it. If already committed, change every secret — they are in the history |
 | `Cannot find module './config/database'` | Folder not created, or a typo | `ls src/` and check |
 | Port is `"4000"` not `4000` | Forgot `Number(...)` | Everything from `.env` is a string |
-| Server starts but exits at once | A start-up check failed | Read the message above the prompt |
+| Server starts but exits at once | Something threw during start-up | Read the message above the prompt |
 
 ---
 
@@ -398,5 +385,5 @@ git commit -m "Add folder structure, packages and .env handling"
 - Install the library first; only add an `@types/` package if TypeScript complains. Mongoose, express-validator and nodemailer ship their own.
 - Secrets live in **`.env`** (never committed). **`.env.example`** holds the same keys with fake values and a comment per line (always committed).
 - **`import "dotenv/config"` must be the first import.** Load it late and `process.env` is empty for every file above it — with no error, just a silently wrong secret.
-- Check essential settings at start-up and `process.exit(1)` with a clear message if they are missing.
+- **Validate a setting where it is first needed**, not before. A guard on a variable nothing reads yet is noise — `MONGODB_URI` is checked in Class 6, `JWT_SECRET` in Class 11.
 - Next class: **Class 5 — Routes, Middleware & Errors**: the queue every request walks through, and what happens when one falls over.

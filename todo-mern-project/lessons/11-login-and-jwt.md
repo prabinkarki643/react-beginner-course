@@ -136,6 +136,34 @@ import User, { type IUser, type UserRole } from "../models/User";
 
 > **`TokenPayload` moves house next class.** Class 12 writes `middleware/auth.ts`, which has to *verify* tokens using the same shape. Rather than describing it twice, we will move this interface there and import it back. Define it here today; move it next class.
 
+### Now `JWT_SECRET` is finally required
+
+Class 4 deliberately did **not** check for `JWT_SECRET`, because nothing read it. From this line onwards, everything does.
+
+An empty secret here is the worst kind of failure: `jwt.sign` throws `secretOrPrivateKey must have a value`, but only when somebody tries to log in — possibly in production, possibly at 11pm. Worse, had we written `|| "fallback-secret"` instead of `|| ""`, it would not throw at all; it would quietly sign every token with a string published in a thousand tutorials (Class 4, section 4.5).
+
+So check it once, at start-up, where it cannot be missed:
+
+```ts
+// backend/src/index.ts  (just below the dotenv import)
+
+// From this class on, nothing works without a signing secret. Stop now with
+// a clear message rather than failing on somebody's first login attempt.
+if (!process.env.JWT_SECRET) {
+  console.error(
+    "JWT_SECRET is missing. Add it to .env — see .env.example.\n" +
+      'Generate one with:  node -e "console.log(require(\'crypto\').randomBytes(48).toString(\'hex\'))"'
+  );
+  process.exit(1);
+}
+```
+
+**Behaviour:** comment out `JWT_SECRET` in `.env` and run `npm run dev`. The server refuses to start and tells you exactly what to do. Put it back.
+
+`process.exit(1)` ends the program immediately. The `1` means "finished because something went wrong" — `0` would mean success. Render reads that number in Class 18 to decide whether a deployment worked.
+
+This is the pattern from Class 4: **the check lives with the thing that needs it.** `MONGODB_URI` is checked inside `config/database.ts`, where the connection happens. `JWT_SECRET` is checked here, where signing begins.
+
 ### What goes in the payload
 
 Two fields, and the restraint is the point.

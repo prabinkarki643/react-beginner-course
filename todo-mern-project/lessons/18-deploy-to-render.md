@@ -343,7 +343,7 @@ git add . && git commit -m "Tweak health message" && git push
 | Build fails with type errors | `tsx` was hiding them | Run `npm run build` locally and fix properly |
 | `No open ports detected` | Port hard-coded | `Number(process.env.PORT) \|\| 4000` |
 | Deploy succeeds, all requests time out | Bound to `127.0.0.1` | Omit the host from `app.listen` |
-| `Missing MONGODB_URI or JWT_SECRET` | Environment variables not set in the dashboard | Add every one. `.env` is not deployed |
+| `JWT_SECRET is missing` or `MongoDB connection failed` | Environment variables not set in the dashboard | Add every one. `.env` is not deployed |
 | `Could not connect to any servers` | Atlas Network Access | Allow `0.0.0.0/0` |
 | `bad auth : authentication failed` | Password mistyped into the dashboard | Re-copy it. Watch for a trailing space |
 | Works locally, 401 on live login | Different `JWT_SECRET` and different database | Expected. Register on production |
