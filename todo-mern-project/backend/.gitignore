@@ -1,0 +1,16 @@
+# backend/.gitignore
+
+# Secrets — never commit this file
+.env
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
