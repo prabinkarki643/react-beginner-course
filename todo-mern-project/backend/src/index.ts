@@ -15,6 +15,7 @@ import express, {
 } from "express";
 import cors from "cors";
 import todoRoutes from "./routes/todoRoutes";
+import connectDB from "./config/database";
 
 const app: Express = express();
 const PORT: number = Number(process.env.PORT) || 4000;
@@ -71,6 +72,14 @@ app.use((err: Error, _req: Request, res: Response, _next: NextFunction): void =>
 
 // --- Start -----------------------------------------------------------------
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+// Connect to the database FIRST, and only start listening once it worked.
+// A server accepting requests it cannot answer is worse than one that has
+// not started yet.
+//
+// There is no .catch() here on purpose: connectDB has its own try/catch and
+// shuts the process down itself if the connection fails.
+connectDB().then(() => {
+  app.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+  });
 });
