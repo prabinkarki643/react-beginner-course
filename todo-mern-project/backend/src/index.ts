@@ -16,6 +16,7 @@ import express, {
 import cors from "cors";
 import todoRoutes from "./routes/todoRoutes";
 import connectDB from "./config/database";
+import User from "./models/User";
 
 const app: Express = express();
 const PORT: number = Number(process.env.PORT) || 4000;
@@ -40,6 +41,20 @@ app.get("/api/health", (_req: Request, res: Response) => {
 
 app.use("/api/todos", todoRoutes);
 
+// TEMPORARY — delete after this class.
+app.post("/api/test-user", async (req: Request, res: Response) => {
+  try {
+    const body = req.body;
+    const user = await User.create(body);
+    res.status(201).json({
+      data: user,
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unknown error";
+    res.status(400).json({ message });
+  }
+});
+
 // --- 404 -------------------------------------------------------------------
 
 // Reached only when no route above matched. Without it, Express sends an HTML
@@ -52,23 +67,25 @@ app.use((_req: Request, res: Response) => {
 
 // Four parameters is what marks a function as an error handler in Express.
 // It is the safety net for anything a route's try/catch missed.
-app.use((err: Error, _req: Request, res: Response, _next: NextFunction): void => {
-  console.error("Unhandled error:", err);
+app.use(
+  (err: Error, _req: Request, res: Response, _next: NextFunction): void => {
+    console.error("Unhandled error:", err);
 
-  // Mongoose rejected the data against the schema.
-  if (err.name === "ValidationError") {
-    res.status(400).json({ message: err.message });
-    return;
-  }
+    // Mongoose rejected the data against the schema.
+    if (err.name === "ValidationError") {
+      res.status(400).json({ message: err.message });
+      return;
+    }
 
-  // An id that is not a valid MongoDB ObjectId reached a query.
-  if (err.name === "CastError") {
-    res.status(400).json({ message: "Invalid ID format" });
-    return;
-  }
+    // An id that is not a valid MongoDB ObjectId reached a query.
+    if (err.name === "CastError") {
+      res.status(400).json({ message: "Invalid ID format" });
+      return;
+    }
 
-  res.status(500).json({ message: "Something went wrong on the server" });
-});
+    res.status(500).json({ message: "Something went wrong on the server" });
+  },
+);
 
 // --- Start -----------------------------------------------------------------
 
