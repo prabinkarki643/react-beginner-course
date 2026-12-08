@@ -15,6 +15,7 @@ import express, {
 } from "express";
 import cors from "cors";
 import todoRoutes from "./routes/todoRoutes";
+import authRoutes from "./routes/authRoutes";
 import connectDB from "./config/database";
 import User from "./models/User";
 
@@ -40,6 +41,8 @@ app.get("/api/health", (_req: Request, res: Response) => {
 });
 
 app.use("/api/todos", todoRoutes);
+
+app.use("/api/auth", authRoutes);
 
 // TEMPORARY — delete after this class.
 app.post("/api/test-user", async (req: Request, res: Response) => {
